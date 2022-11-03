@@ -3,6 +3,13 @@
 The following will walk-through how to install Whids. Whids can be installed as a stand-alone or with a manager
 
 - [Standalone installation](https://github.com/ecrawford-0/Whids-Testing/wiki/#standalone-installation) 
+  - [Prerequisites](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#prerequisites)
+    - [Install sysmon](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#install-sysmon)
+    - [Enable Powershell module logging](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#enable-powershell-module-logging)
+    - [Enable Audit Security System Extension](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#enable-audit-security-system-extension)
+    - [Enable File System Audit](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#enable-file-system-audit)
+   - [Install WHIDS](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#enable-file-system-audit)
+
 
 ## Standalone installation
 ### Prerequisites
