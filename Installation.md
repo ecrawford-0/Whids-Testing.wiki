@@ -5,12 +5,123 @@ The following will walk-through how to install Whids. Whids can be installed as 
 - [Standalone installation](https://github.com/ecrawford-0/Whids-Testing/wiki/#standalone-installation) 
 
 ## Standalone installation
-
 ### Prerequisites
 
+### Install sysmon 
 First [sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) needs to be installed onto the system. Extract the zip file
 
 ![image](https://user-images.githubusercontent.com/61421800/199362489-7526da5e-e5bd-4cce-b231-35480f394e9d.png)
 
+Next open an administrator terminal, navigate to the location where Sysmon was download. Run the following command to install sysmon
+```
+sysmon64 -i
+``` 
+A popup will appear of terms and services, click agree and sysmon will finish installing and start running.
+
+![image](https://user-images.githubusercontent.com/61421800/199626924-b48e49d4-3096-4cf8-93e2-155d78576797.png)
+
+
+Make sure to keep note of the directory sysmon is located in it will be used later.
+
+
+### Enable Powershell module logging 
+Next enable Powershell module logging. In the search bar start typing `local group` and select the option to `edit group policy`
+
+![image](https://user-images.githubusercontent.com/61421800/199621647-dcd01597-f153-4b63-ad89-087a140b5bc3.png)
+
+Next Select `Computer Configurations\Administrative Templates\Windows Components`
+
+
+![image](https://user-images.githubusercontent.com/61421800/199621902-5a27b6ed-4e9b-43b1-b9b4-b37cbddb3b58.png)
+
+Scroll to the section where it says Windows PowerShell
+
+![image](https://user-images.githubusercontent.com/61421800/199621954-321b42a8-5f0d-45a3-81a4-2c1ee83f39a8.png)
+
+Edit the policy labeled Turn on Module Logging, set the option to enabled. 
+
+![image](https://user-images.githubusercontent.com/61421800/199622312-9f487822-dfff-43f8-a179-de44d8852645.png)
+
+
+In the options box select Show, simply add a `*` to monitor every powershell module and click ok 
+
+![image](https://user-images.githubusercontent.com/61421800/199622378-d5cb84e5-6d2f-4604-ac03-4f0eae822636.png)
+
+Finally click Apply and then OK, the Turn on Module Logging state should be enabled.
+
+![image](https://user-images.githubusercontent.com/61421800/199622423-7cf1cbb5-b0dc-4014-b9fe-c71c9e7021fa.png)
+
+### Enable Audit Security System Extension 
+
+Next enable Audit Security System Extension to do so go back to the local group policy editor. Go to `Computer Configuration\Windows Settings\Security Settings\Advanced Audit Policy Configuration\System Auditing Policies\System` and select `Audit Security System Extension`
+
+![image](https://user-images.githubusercontent.com/61421800/199623778-74f32595-6de6-4986-9e83-2f9fc69e18d6.png)
+
+Check off all the checkboxes to audit both success and failure events.
+
+![image](https://user-images.githubusercontent.com/61421800/199624727-2dce3593-5107-4479-9966-4ef27fa5fc04.png)
+
+### Enable File System Audit
+Go back to the local group policy editor. Go to `Computer Configuration\Windows Settings\Security Settings\Advanced Audit Policy Configuration\System Audit Policies\Object Access\` select `Audit File System`
+
+![image](https://user-images.githubusercontent.com/61421800/199624484-c01a66bc-88ff-4c55-8d05-fa0e6a565532.png)
+
+Again check off every box, and click apply and OK 
+
+![image](https://user-images.githubusercontent.com/61421800/199624620-2f34f38d-8d24-4e20-9ea4-5b78edd28da2.png)
+
+To apply the file system audit select any folder. In this case a new folder called `Test` located under `C:\` was created
+
+![image](https://user-images.githubusercontent.com/61421800/199625229-5ac0ad04-7e85-4ec0-ad14-a4f6cf51fce3.png)
+
+
+Right-click and select Properties. Go to Security  
+
+![image](https://user-images.githubusercontent.com/61421800/199625275-f98e18e7-b43a-4127-a97d-cc63c030ab72.png)
+
+Select advanced, and go over to auditing, and click continue 
+
+![image](https://user-images.githubusercontent.com/61421800/199625342-442b0e51-e41f-46f2-8ca9-b12ffe5c13ce.png)
  
 
+Click Add, click `Select a principle`, enter the user or group that will be logged. In this case all Users will be logged
+
+
+![image](https://user-images.githubusercontent.com/61421800/199625535-35884646-c12c-4f68-92c2-c89838b75f71.png)
+
+For type change it from Success to All 
+
+![image](https://user-images.githubusercontent.com/61421800/199625712-dae0ca2d-218f-4470-b0b9-221f90b0ea16.png)
+
+   
+Click apply and OK to all the menus
+
+
+Run the following command to update the group policy 
+```
+gpupdate /force 
+```
+![image](https://user-images.githubusercontent.com/61421800/199622715-e287c60d-eec2-4b29-bce0-3b1975e45f51.png)
+
+
+## Install WHIDS 
+
+Download and extract the [latest version of WHIDS](https://github.com/0xrawsec/whids/releases) For this example v1.7.0 was installed. 
+
+![image](https://user-images.githubusercontent.com/61421800/199626156-7a4bdab9-123d-4ce9-a23b-5754041ccd3d.png)
+
+Navigate to `whids-v1.7.0-release-bundle\whids\windows`
+
+![image](https://user-images.githubusercontent.com/61421800/199626211-fa67d6f9-7682-44d8-9df9-5ab35eda578f.png)
+
+Run the manage.bat file as an administrative user. A terminal will pop up with a menu to install simply type `i`
+
+
+![image](https://user-images.githubusercontent.com/61421800/199626391-6fbf2be1-4958-4816-8389-d73d847626bb.png)
+
+Select `Y` to the prompts to import detection rules and to start services.  
+
+![image](https://user-images.githubusercontent.com/61421800/199627145-ab0eef12-6ec4-4816-85c0-2e62b4b21982.png)
+
+
+By default the Whids logs are located in `C:\Program Files\Whids\Logs` and the alerts are located in `C:\Program Files\Whids\Logs\Alerts`
