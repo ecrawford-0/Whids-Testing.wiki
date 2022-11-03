@@ -1,6 +1,6 @@
 ## Introduction
 
-The following will walk-through how to install Whids. Whids can be installed as a stand-alone or with a manager
+The following will walk-through how to install Whids. Whids can be installed as a stand-alone or with a manager. For the most to be made out of WHIDS it is recommended to also install the manager.
 
 - [Standalone installation](https://github.com/ecrawford-0/Whids-Testing/wiki/#standalone-installation) 
   - [Prerequisites](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#prerequisites)
@@ -132,3 +132,14 @@ Select `Y` to the prompts to import detection rules and to start services.
 
 
 By default the Whids logs are located in `C:\Program Files\Whids\Logs` and the alerts are located in `C:\Program Files\Whids\Logs\Alerts`
+
+
+## Install manager
+
+First install the [whids release bundle](https://github.com/0xrawsec/whids/releases/tag/v1.7.0), in this case v1.70 was the most up to date release. Extract the package. For a windows machine navigate to `/whids-v1.7.0-release-bundle/whids-man/windows` in an administrative command terminal 
+
+![image](https://user-images.githubusercontent.com/61421800/199754578-7499c6d8-2af7-4661-ab36-fb57a591d784.png)
+
+
+
+
