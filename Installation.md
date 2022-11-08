@@ -134,12 +134,39 @@ Select `Y` to the prompts to import detection rules and to start services.
 By default the Whids logs are located in `C:\Program Files\Whids\Logs` and the alerts are located in `C:\Program Files\Whids\Logs\Alerts`
 
 
-## Install manager
+## Install manager on windows 
 
-First install the [whids release bundle](https://github.com/0xrawsec/whids/releases/tag/v1.7.0), in this case v1.70 was the most up to date release. Extract the package. For a windows machine navigate to `/whids-v1.7.0-release-bundle/whids-man/windows` in an administrative command terminal 
+First install the [whids release bundle](https://github.com/0xrawsec/whids/releases/tag/v1.7.0), in this case v1.70 was the most up to date release. Extract the package and navigate to . For a windows machine navigate to `/whids-v1.7.0-release-bundle/whids-man/windows` Next create the a folder called `data`
 
-![image](https://user-images.githubusercontent.com/61421800/199754578-7499c6d8-2af7-4661-ab36-fb57a591d784.png)
+![image](https://user-images.githubusercontent.com/61421800/200445474-b8607c0d-cf85-49e0-a08e-bc81a0a314af.png)
 
+Inside the data folder create 3 folders called containers, dumps, and logs
+
+![image](https://user-images.githubusercontent.com/61421800/200445547-59e145e6-d44f-4a7a-b099-9da0bb8c8bce.png)
+ 
+next run the Whids-man executable from an administrator terminal with the `-h` flag to see the options. For 64-bit systems use the `whids-man-v1.7.0-amd64.exe`. For 32-bit systems use the `whids-man-v1.7.0-386.exe`
+
+![image](https://user-images.githubusercontent.com/61421800/200446126-cd9de1e6-5e8f-44e5-bed8-8f1d5625d751.png)
+
+Next generate a basic configuration file with the following command 
+```
+whids-man-v1.7.0-amd64.exe --dump-config > config.toml
+```
+![image](https://user-images.githubusercontent.com/61421800/200446528-79651bd6-243f-4034-aa81-336a22380832.png)
+
+Under the [admin-api] settings and [endpoint-api] set the ip address to be the ip address of the machine and save the file
+
+![image](https://user-images.githubusercontent.com/61421800/200447801-1badb0d6-73ba-461f-8a07-4824b51069f9.png)
+
+![image](https://user-images.githubusercontent.com/61421800/200447834-d65764b4-98ed-436e-bbde-1d227ce47757.png)
+
+
+Next run the executable again, but also input the name of the config file. In this case it should be config.toml
+```
+whids-man-v1.7.0-amd64.exe config.toml
+```
+If everything worked then the HTTP server is started 
+![image](https://user-images.githubusercontent.com/61421800/200448147-0ddf7961-9f65-48e8-acf3-07d2e2e24d27.png)
 
 
 
