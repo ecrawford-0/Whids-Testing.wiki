@@ -8,9 +8,9 @@ The following will walk-through how to install Whids. Whids can be installed as 
     - [Enable Powershell module logging](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#enable-powershell-module-logging)
     - [Enable Audit Security System Extension](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#enable-audit-security-system-extension)
     - [Enable File System Audit](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#enable-file-system-audit)
-   - [Install WHIDS](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#enable-file-system-audit)
-
-
+   - [Install WHIDS](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#install-whids)
+- [Install Manager on Windows](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#install-manager-on-windows)
+  - [Connect endpoint to manager](https://github.com/ecrawford-0/Whids-Testing/wiki/Installation/#connecting-endpoints-to-manager) 
 ## Standalone installation
 ### Prerequisites
 
@@ -154,7 +154,7 @@ whids-man-v1.7.0-amd64.exe --dump-config > config.toml
 ```
 ![image](https://user-images.githubusercontent.com/61421800/200446528-79651bd6-243f-4034-aa81-336a22380832.png)
 
-Under the [admin-api] settings and [endpoint-api] set the ip address to be the ip address of the machine and save the file
+Under the [admin-api] settings and [endpoint-api] set the ip address to be the ip address of the machine and save the file.
 
 ![image](https://user-images.githubusercontent.com/61421800/200447801-1badb0d6-73ba-461f-8a07-4824b51069f9.png)
 
@@ -167,6 +167,20 @@ whids-man-v1.7.0-amd64.exe config.toml
 ```
 If everything worked then the HTTP server is started 
 ![image](https://user-images.githubusercontent.com/61421800/200448147-0ddf7961-9f65-48e8-acf3-07d2e2e24d27.png)
+
+To verify the server is reachable open another terminal. There is no gui for WHIDS and instead to access the manager everything is done via REST api calls. To get the stats of the EDR manager follow this syntax
+
+```
+curl -skH "Api-key: [ENTER THE WHOLE API KEY NAME HERE]" "http://192.168.10.20:1520/stats"
+```
+A few things to note:
+
+- Make sure to curl the hostname/ip, port, and admin-api.users key as defined from the config file
+- If you receive a 404 error double check you are curling the correct hostname/ip and port as if either is incorrect it will result in a 404 error.
+
+![image](https://user-images.githubusercontent.com/61421800/200463109-df09f343-6538-49dc-8e04-7bfe116a5b51.png)
+
+## Connecting Endpoints to manager 
 
 
 
