@@ -178,9 +178,32 @@ A few things to note:
 - Make sure to curl the hostname/ip, port, and admin-api.users key as defined from the config file
 - If you receive a 404 error double check you are curling the correct hostname/ip and port as if either is incorrect it will result in a 404 error.
 
-![image](https://user-images.githubusercontent.com/61421800/200463109-df09f343-6538-49dc-8e04-7bfe116a5b51.png)
+![image](https://user-images.githubusercontent.com/61421800/200467181-5dbdd346-68b8-4983-ad77-869358a37960.png)
 
 ## Connecting Endpoints to manager 
 
+Go to the configuration file on the manager and scroll to where it says `[[endpoint-api.endpoints]]` copy over the uuid and key 
 
+![image](https://user-images.githubusercontent.com/61421800/200467225-98deaa51-9b8c-46c3-8088-d01ebed06792.png)
+
+Then go to the corresponding endpoint to be added. Open the config file and scroll down to the `[forwarder.]` section. 
+First change it so 
+```
+local = false 
+```
+For the `[forwarder.manger]` settings change it so they match the configuration on the manager. Make sure to copy the endpoint uuid, and key over. 
+
+![image](https://user-images.githubusercontent.com/61421800/200467336-d08ff248-0694-4451-833a-fb6a4fe3ef3c.png)
+
+After changes are made save the file, then open an administrative terminal and run the `manage.bat` file. Select the `up` option to apply changes 
+
+![image](https://user-images.githubusercontent.com/61421800/200466651-0eb382ca-2ec9-4764-a5fb-d64b5f93b30a.png)
+
+Back on the manager machine there should be constant logs from the endpoint 
+
+![image](https://user-images.githubusercontent.com/61421800/200466873-6a7a6417-e39e-4708-a844-83e21e720a0e.png)
+
+Checking the endpoints should also reflect the new endpoint and relevant information
+
+![image](https://user-images.githubusercontent.com/61421800/200467044-6e9a9327-4f31-4b46-91cf-b53fd6605b4e.png)
 
